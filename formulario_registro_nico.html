@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro de Usuario</title>
+    <link rel="stylesheet" href="../css/formulario.css">
+</head>
+<body>
+
+<div class="contenedor">
+
+
+    <div class="encabezado">
+        <img src="../img/encabezado.jpg" width="700" alt="Registro de Usuario">
+        <h2>Registro de Usuario</h2>
+    </div>
+
+    <form action="#" method="POST" onsubmit="return validar()">
+
+        <table>
+
+
+            <tr>
+                <td><label>Tipo de Documento: <span>*</span></label></td>
+                <td>
+                    <select name="tipo_doc" required>
+                        <option value="">-- Seleccione --</option>
+                        <option value="CC">Cédula de Ciudadanía</option>
+                        <option value="TI">Tarjeta de Identidad</option>
+                        <option value="CE">Cédula de Extranjería</option>
+                        <option value="PA">Pasaporte</option>
+                    </select>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td><label>Número de Documento: <span>*</span></label></td>
+                <td>
+                    <input type="text" name="num_doc"
+                           pattern="[0-9]{5,12}"
+                           title="Solo números, entre 5 y 12 dígitos"
+                           size="20" maxlength="12"
+                           required>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td><label>Nombre Completo: <span>*</span></label></td>
+                <td>
+                    <input type="text" name="nombre"
+                           pattern="[A-Za-záéíóúÁÉÍÓÚñÑ ]{3,64}"
+                           title="Solo letras, mínimo 3 y máximo 64 caracteres"
+                           size="18" maxlength="64"
+                           placeholder="Nombre"
+                           required>
+                    &nbsp;
+                    <input type="text" name="apellido"
+                           pattern="[A-Za-záéíóúÁÉÍÓÚñÑ ]{3,64}"
+                           title="Solo letras, mínimo 3 y máximo 64 caracteres"
+                           size="18" maxlength="64"
+                           placeholder="Apellido"
+                           required>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td><label>Dirección: <span>*</span></label></td>
+                <td>
+                    <input type="text" name="direccion"
+                           size="40" maxlength="100"
+                           placeholder="Ej: Calle 13 # 45-67"
+                           required>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td><label>Fecha de Nacimiento: <span>*</span></label></td>
+                <td>
+                    <select name="dia" required>
+                        <option value="">Día</option>
+                        <option>1</option><option>2</option><option>3</option>
+                        <option>4</option><option>5</option><option>6</option>
+                        <option>7</option><option>8</option><option>9</option>
+                        <option>10</option><option>11</option><option>12</option>
+                        <option>13</option><option>14</option><option>15</option>
+                        <option>16</option><option>17</option><option>18</option>
+                        <option>19</option><option>20</option><option>21</option>
+                        <option>22</option><option>23</option><option>24</option>
+                        <option>25</option><option>26</option><option>27</option>
+                        <option>28</option><option>29</option><option>30</option>
+                        <option>31</option>
+                    </select>
+
+                    <select name="mes" required>
+                        <option value="">Mes</option>
+                        <option value="1">Enero</option>
+                        <option value="2">Febrero</option>
+                        <option value="3">Marzo</option>
+                        <option value="4">Abril</option>
+                        <option value="5">Mayo</option>
+                        <option value="6">Junio</option>
+                        <option value="7">Julio</option>
+                        <option value="8">Agosto</option>
+                        <option value="9">Septiembre</option>
+                        <option value="10">Octubre</option>
+                        <option value="11">Noviembre</option>
+                        <option value="12">Diciembre</option>
+                    </select>
+
+                    <select name="anio" required>
+                        <option value="">Año</option>
+                        <option>2010</option><option>2009</option><option>2008</option>
+                        <option>2007</option><option>2006</option><option>2005</option>
+                        <option>2004</option><option>2003</option><option>2002</option>
+                        <option>2001</option><option>2000</option><option>1999</option>
+                        <option>1998</option><option>1997</option><option>1996</option>
+                        <option>1995</option><option>1990</option><option>1985</option>
+                        <option>1980</option>
+                    </select>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td><label>Teléfono Fijo: <span>*</span></label></td>
+                <td>
+                    <input type="text" name="tel_fijo"
+                           pattern="[0-9]{7,10}"
+                           title="Solo números, entre 7 y 10 dígitos"
+                           size="20" maxlength="10"
+                           placeholder="Ej: 8765432"
+                           required>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td><label>Número de Celular: <span>*</span></label></td>
+                <td>
+                    <input type="text" name="tel_cel"
+                           pattern="[0-9]{10}"
+                           title="10 dígitos sin espacios"
+                           size="20" maxlength="10"
+                           placeholder="Ej: 3001234567"
+                           required>
+                    <br><small>Use el formato dado</small>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td><label>Correo Electrónico: <span>*</span></label></td>
+                <td>
+                    <input type="email" name="correo"
+                           pattern="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}"
+                           title="Debe incluir @, dominio válido. Puede contener letras, números y . _ -"
+                           size="35"
+                           placeholder="ejemplo: correo@mail.com"
+                           required>
+                    <br><small>ejemplo@mail.com</small>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td><label>Usuario: <span>*</span></label></td>
+                <td>
+                    <input type="text" name="usuario"
+                           pattern="[A-Za-z]{1,14}[0-9]{0,2}"
+                           title="Letras mayúsculas/minúsculas, opcionalmente hasta 2 dígitos al final. Total: 3 a 16 caracteres."
+                           minlength="3" maxlength="16" size="20"
+                           placeholder="Ej: juanGarcia12"
+                           required>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td><label>Password: <span>*</span></label></td>
+                <td>
+                    <input type="password" name="password" id="password"
+                           minlength="16" maxlength="16" size="20"
+                           title="Exactamente 16 caracteres: mín. 1 mayúscula, 2 minúsculas, 5 números y caracteres !?-+/&amp;$"
+                           placeholder="Exactamente 16 caracteres"
+                           required>
+                    <br><small id="err_pass" style="color:red;"></small>
+                </td>
+            </tr>
+
+  
+            <tr>
+                <td><label>Fecha de Inscripción: <span>*</span></label></td>
+                <td>
+                    <input type="date" name="fecha_inscripcion"
+                           min="2026-02-15" max="2026-03-06"
+                           title="Solo entre el 15 de febrero y el 06 de marzo"
+                           required>
+                    <br><small>Entre el 15 Feb y el 06 Mar</small>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td><label>¿Cuáles son tus intereses? <span>*</span></label></td>
+                <td>
+                    <input type="checkbox" name="hobby" value="informatica"> Informática &nbsp;&nbsp;
+                    <input type="checkbox" name="hobby" value="musica"> Música <br>
+                    <input type="checkbox" name="hobby" value="arte_grafico"> Arte Gráfico &nbsp;&nbsp;
+                    <input type="checkbox" name="hobby" value="television"> Televisión
+                </td>
+            </tr>
+
+
+            <tr>
+                <td><label>Otros:</label></td>
+                <td>
+                    <input type="text" name="otros" size="40"
+                           placeholder="Agrega otros intereses">
+                </td>
+            </tr>
+
+        </table>
+
+
+        <h3 class="sec-titulo">Trabajo y Experiencia</h3>
+
+        <table>
+            <tr>
+                <td><label>Describe Tu Experiencia Laboral:</label></td>
+                <td>
+                    <textarea name="experiencia" cols="40" rows="5"></textarea>
+                </td>
+            </tr>
+        </table>
+
+        <br>
+
+
+        <div class="botones">
+            <input type="submit" name="enviar" value="REGISTRARSE">
+            <input type="reset"  name="limpiar" value="Limpiar">
+        </div>
+
+    </form>
+
+</div>
+
+<script>
+function validar() {
+    document.getElementById('err_pass').textContent = '';
+
+    var pass = document.getElementById('password').value;
+    var errores = [];
+
+    if (pass.length !== 16)
+        errores.push('Debe tener exactamente 16 caracteres.');
+    if ((pass.match(/[A-Z]/g) || []).length < 1)
+        errores.push('Mínimo 1 mayúscula.');
+    if ((pass.match(/[a-z]/g) || []).length < 2)
+        errores.push('Mínimo 2 minúsculas.');
+    if ((pass.match(/[0-9]/g) || []).length < 5)
+        errores.push('Mínimo 5 números.');
+    if (!/[!?\-+\/&$]/.test(pass))
+        errores.push('Debe tener al menos un carácter especial: !?-+/&$');
+
+    if (errores.length > 0) {
+        document.getElementById('err_pass').textContent = errores.join(' ');
+        return false;
+    }
+
+    alert('Registro exitoso, bienvenido');
+    return true;
+}
+</script>
+
+</body>
+</html>
